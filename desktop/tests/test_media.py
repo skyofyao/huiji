@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 from pathlib import Path
 import struct
 import tempfile
@@ -138,6 +139,7 @@ class AudioTest(unittest.TestCase):
     def test_source_change_is_detected(self):
         source, output = self.root / "changing.wav", self.root / "out.wav"
         wav(source, np.ones(1600) * .1)
+        original_stat = source.stat()
         modified = False
         def mutate(_):
             nonlocal modified
@@ -146,8 +148,14 @@ class AudioTest(unittest.TestCase):
                 with source.open("r+b") as stream:
                     stream.seek(44)
                     stream.write(struct.pack("<h", 120))
+                # Make the fixture's stat change independent of filesystem
+                # timestamp resolution or updates coalesced within one tick.
+                os.utime(source, ns=(original_stat.st_atime_ns,
+                                     original_stat.st_mtime_ns + 2_000_000_000))
+                self.assertNotEqual(source.stat().st_mtime_ns, original_stat.st_mtime_ns)
         with self.assertRaisesRegex(MediaError, "变化"):
             enhance_audio(source, output, mutate)
+        self.assertTrue(modified)
         self.assertFalse(output.exists())
 
 

@@ -44,6 +44,26 @@ jobs:
       - run: python -m unittest discover -s tests -p "test_*.py"
         working-directory: desktop
 
+  android-linux:
+    name: Android host tests on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ensure Android platform is available
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"'
+      - name: Java logic, symlink boundaries and playback regression
+        shell: pwsh
+        run: |
+          ./android/tests/run-host-checks.ps1 -JavaHome $env:JAVA_HOME -AndroidJar (Join-Path $env:ANDROID_HOME 'platforms/android-35/android.jar') -RequireSymlinkChecks
+          ./android/tests/run-playback-host-checks.ps1 -JavaHome $env:JAVA_HOME
+
   android:
     name: Android build and host tests
     runs-on: windows-latest

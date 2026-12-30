@@ -45,6 +45,8 @@
 
 主机脚本支持 `-ToolchainRoot` 与 `-OutputPath`。`run-host-checks.ps1` 另支持 `-JavaHome` 和 `-AndroidJar`；`run-playback-host-checks.ps1` 支持 `-JavaHome`，不需要 Android SDK。JDK 路径优先使用显式参数或 `JAVA_HOME`，未配置时使用便携工具链。测试不自动下载依赖。
 
+主机脚本也支持 Linux 上的 PowerShell 7、JDK 17 和 Android API 35 JAR。Linux CI 传入 `-RequireSymlinkChecks`，要求导出文件与导出目录两种符号链接越界检查实际执行。部分 Windows JDK 的 `File.getCanonicalFile()` 保留符号链接的字面路径，脚本会明确标记对应断言跳过；文件名、路径与 ZIP 校验继续执行。
+
 测试每轮在 `qa-output/` 下创建独立目录，保存合成照片、音频、ZIP、编译输出和 `result.json`。不打开真实会议，不读取用户凭据，不上传识别，也不连接手机。覆盖采样与视频时间轴、相机几何、照片匹配、增强、PPT 检测、ZIP 互通、清理、缩放与按音频选页；回放组件使用显式 Android 替身验证异步回调与生命周期。Windows 无法创建符号链接时会标记跳过。
 
 Android 替身位于 `tests/archive-stubs`、`tests/playback-stubs` 和 `tests/json-annotations`；仅主机测试编译这些目录，APK 构建只收集 `app/src/main/java`。

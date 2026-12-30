@@ -21,4 +21,4 @@
 - [Android 构建与主机测试](../android/BUILDING.md)
 - [Windows 电脑端测试](../desktop/README.md#测试)
 - [Web 归档与可选浏览器测试](../web/README.md#测试)
-- [GitHub Actions](../.github/workflows/checks.yml)：三个任务分别执行 Web 归档、Windows 单元测试、Android 构建与主机回归；不使用云服务凭据。
+- [GitHub Actions](../.github/workflows/checks.yml)：执行 Web 归档、Windows 单元测试、Android Windows 构建与主机回归，以及 Linux 主机回归；不使用云服务凭据。Linux 任务覆盖与 Android 一致的文件链接解析行为。

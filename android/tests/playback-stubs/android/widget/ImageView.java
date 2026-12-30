@@ -1,0 +1,2 @@
+package android.widget;
+public class ImageView extends android.view.View {public enum ScaleType {FIT_CENTER} public android.graphics.Bitmap bitmap;public ImageView(android.content.Context c){super(c);}public void setScaleType(ScaleType s){}public void setImageBitmap(android.graphics.Bitmap b){bitmap=b;}public void setImageDrawable(Object d){bitmap=null;}public void setAdjustViewBounds(boolean v){} }

@@ -1,0 +1,4 @@
+# Runtime dependencies validated with the desktop 0.3.0 source.
+numpy==2.4.6
+Pillow==13.0.0
+opencv-python-headless==5.0.0.93

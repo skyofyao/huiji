@@ -1,0 +1,78 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web archive tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: node --test
+        working-directory: web
+
+  desktop:
+    name: Windows desktop tests
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+        working-directory: desktop
+      - run: python -m unittest discover -s tests -p "test_*.py"
+        working-directory: desktop
+
+  android:
+    name: Android build and host tests
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare Android SDK and toolchain layout
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+          & $sdkManager 'platforms;android-35' 'build-tools;35.0.0'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK setup failed' }
+          $toolchain = Join-Path $env:RUNNER_TEMP 'huiji-android'
+          New-Item -ItemType Directory -Path (Join-Path $toolchain 'jdk') -Force | Out-Null
+          New-Item -ItemType Junction -Path (Join-Path $toolchain 'jdk\ci-jdk') -Target $env:JAVA_HOME | Out-Null
+          New-Item -ItemType Junction -Path (Join-Path $toolchain 'sdk') -Target $env:ANDROID_HOME | Out-Null
+          "HUIJI_TOOLCHAIN=$toolchain" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Java logic and playback regression
+        run: |
+          ./android/tests/run-host-checks.ps1 -ToolchainRoot $env:HUIJI_TOOLCHAIN
+          ./android/tests/run-playback-host-checks.ps1 -ToolchainRoot $env:HUIJI_TOOLCHAIN
+      - name: Build, align and verify a new development APK
+        run: ./android/build.ps1 -ToolchainRoot $env:HUIJI_TOOLCHAIN

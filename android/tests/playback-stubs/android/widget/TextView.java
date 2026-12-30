@@ -1,0 +1,2 @@
+package android.widget;
+public class TextView extends android.view.View {private CharSequence text="";public TextView(android.content.Context c){super(c);}public void setText(CharSequence v){text=v;}public CharSequence getText(){return text;}public void setTextSize(float s){}public void setTextColor(int c){}public void setMaxLines(int n){} public void setSingleLine(boolean b){} public void setEllipsize(Object o){}public void setGravity(int n){} }

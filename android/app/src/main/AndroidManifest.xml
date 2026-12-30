@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.skyofyao.huiji">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="true" />
+    <queries><package android:name="com.baidu.netdisk" /></queries>
+    <application android:label="会记" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".CameraActivity" android:exported="false" android:screenOrientation="fullSensor" android:configChanges="orientation|screenSize|smallestScreenSize" />
+        <activity android:name=".VideoCaptureActivity" android:exported="false" android:screenOrientation="fullSensor" android:configChanges="orientation|screenSize|smallestScreenSize" />
+        <activity android:name=".SubtitleActivity" android:exported="false" />
+        <activity android:name=".PhotoViewerActivity" android:exported="false" />
+        <provider android:name=".ShareExportProvider" android:authorities="com.skyofyao.huiji.exports" android:exported="false" android:grantUriPermissions="true" />
+        <service android:name=".RecordingService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="microphone" />
+    </application>
+</manifest>

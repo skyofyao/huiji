@@ -1,0 +1,28 @@
+Huiji desktop third-party notices
+================================
+
+The Huiji application source is covered by the repository's root MIT license.
+Dependencies retain their own licenses. This source directory distributes license
+texts, not Python, OpenCV, NumPy, Pillow, or PyInstaller runtime binaries.
+
+Validated runtime dependencies (see requirements.txt):
+- NumPy 2.4.6: BSD-3-Clause and the notices of its bundled components.
+- Pillow 13.0.0: HPND and the notices listed in its license text.
+- opencv-python-headless 5.0.0.93: the wheel-packaging MIT license plus OpenCV
+  Apache-2.0 and bundled-component notices in LICENSE-3RD-PARTY.txt.
+
+Optional Windows packaging (see requirements-build.txt):
+- PyInstaller 6.22.3: GPL with its distribution/bootloader exception.
+- PyInstaller hooks, altgraph, packaging, pefile and pywin32-ctypes: see the
+  individual original license texts under licenses/.
+- A packaged application includes the chosen Python interpreter and Tcl/Tk.
+  Retain Python's license and the Tcl/Tk license files collected by PyInstaller.
+
+The licenses/ snapshot records the tested environment. If changing dependency
+versions or interpreter distributions, review and redistribute the corresponding
+license texts from that build environment, including any additional components.
+
+resources/demo.zip is generated from synthetic shapes and synthesized test
+audio; it contains no real meeting material. Its generator is tools/make_demo.py.
+The application icon and original synthetic fixture code follow the root MIT
+license. No Xfyun credentials or cloud transcript results are distributed.

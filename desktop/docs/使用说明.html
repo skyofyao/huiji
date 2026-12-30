@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>会记电脑整理工具 0.3.0 · 使用说明</title>
+<style>
+:root{color-scheme:light;--ink:#203e35;--muted:#66796e;--green:#28594c;--line:#dce5dc;--paper:#fff;--wash:#f4f7f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#0b7260}a:focus-visible{outline:3px solid #b4cf83;outline-offset:4px}
+header{padding:46px max(24px,calc((100vw - 1120px)/2));background:var(--green);color:#fff;border-bottom:5px solid #c5d59d}.eyebrow{margin:0 0 6px;color:#d9e6d7;letter-spacing:.16em;font-size:13px}h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.4;font-weight:650}.subtitle{margin:12px 0 0;color:#e5eee5;font-size:16px}
+.layout{max-width:1168px;margin:30px auto 56px;padding:0 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start}nav{position:sticky;top:24px;border:1px solid var(--line);border-radius:12px;background:#eef3eb;padding:18px 16px}nav strong{display:block;margin-bottom:10px;font-size:14px}nav a{display:block;margin:0 0 9px;font-size:14px;line-height:1.6;text-decoration:none}nav a:last-child{margin-bottom:0}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 34px 34px;box-shadow:0 6px 22px #203e3507}h2{font-size:22px;line-height:1.5;margin:34px 0 14px;padding-top:8px;border-top:1px solid var(--line)}h2:first-of-type{margin-top:24px}p{margin:12px 0;overflow-wrap:anywhere}ul,ol{margin:12px 0;padding-left:1.55em}li{padding-left:.2em;margin:9px 0;overflow-wrap:anywhere}code{font: .91em/1.6 Consolas,"Cascadia Mono",monospace;background:#eef2ee;border:1px solid #e0e7df;border-radius:5px;padding:2px 5px;white-space:normal;overflow-wrap:anywhere}footer{max-width:1120px;margin:0 auto 34px;padding:0 24px;font-size:13px;color:var(--muted)}footer a{margin-left:12px}
+@media(max-width:760px){header{padding:30px 20px}.layout{display:block;margin-top:18px;padding:0 14px}nav{position:static;margin-bottom:16px;padding:16px}nav a{display:inline-block;margin:0 14px 8px 0}article{padding:15px 20px 26px}h2{font-size:21px}footer{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;font-size:11pt}header{color:#203e35;background:white;border-bottom:2px solid #28594c;padding:0 0 16px}.eyebrow,.subtitle{color:#66796e}.layout{display:block;padding:0;margin:20px 0}nav{display:none}article{border:0;box-shadow:none;padding:0}h2{break-after:avoid}li,p{orphans:3;widows:3}footer{display:none}a{color:inherit;text-decoration:underline}}
+</style>
+</head>
+<body id="top">
+<header><p class="eyebrow">会记 / WINDOWS 桌面工具</p><h1>电脑整理工具 · 使用说明</h1><p class="subtitle">0.3.0 · 导入单场报告，整理 PPT、录音与字幕。</p></header>
+<main class="layout"><nav aria-label="说明目录"><strong>阅读目录</strong><a href="#section-1">0.2.1 修复与更新</a><a href="#section-2">开始使用</a><a href="#section-3">用手动四角改善整场裁剪</a><a href="#section-4">回放、看图与字幕校对</a><a href="#section-5">讯飞开通与凭据</a><a href="#section-6">保存、恢复与重复上传</a><a href="#section-7">效果与验证范围</a><a href="#section-8">从源码运行与构建</a></nav><article aria-label="使用说明正文"><section><h2>新增：没有录音的散装PPT照片</h2><ol><li>先点“新建报告记录”，填写题目与报告人，可加入当前会议或新建独立项目。</li><li>在资源管理器选中照片复制，回到PPT页面点“粘贴图片 Ctrl+V”；也可点“选择图片…”多选。</li><li>待导入列表显示预览和EXIF拍摄时间，可多选后移除，再加入当前报告。可按本次拍摄时间排序，后续批次追加不重排已有页。</li><li>缺时间显示“未记录拍摄时间”；缺时区明确标注，不使用文件修改时间，不猜关联录音。</li><li>导入后直接使用自动裁剪、手动四角和导出报告ZIP。图片仅复制，不修改原件；同报告重复图片自动跳过。</li></ol></section>
+<p>Windows 10/11 64 位便携版。解压整个文件夹，双击 <code>HuijiDesktop.exe</code>，不需要安装 Python。请保留旁边的 <code>_internal</code> 文件夹。</p>
+<h2 id="section-1">0.2.1 修复与更新</h2>
+<p>修复切换报告时残留上一场 PPT 预览、回放与字幕选择状态，造成“所选记录不存在，请重新打开项目”的问题。切换前会保存有效校对草稿；时间格式无效时保留当前项目并提示修正。已经导入的资料可通过“打开工作项目”继续，无需重复导入 ZIP。</p>
+<p>同时包含 0.2.0 的以下功能：</p>
+<ul>
+<li>会场参考裁剪：将同一报告中手动确认的页面作为参考，匹配幕框、天花板及墙面等场景特征，适应手机平移、变焦、转动。匹配时避开 PPT 内部变化内容及下方观众，按场景对应关系迁移四角，不直接复制图片坐标。匹配不确定时保留现状或回退独立识别。</li>
+<li>“PPT 页面”中的会场参考选项默认开启。重新运行“自动裁剪本报告”会保留已手动确认页面，在场景匹配可靠时重新估计自动裁剪及未裁剪页面。打开单页调整四角并保存后，这一页成为受保护的参考；其它自动结果不会自行成为参考，避免传播误差。</li>
+<li>音频增强页和字幕页都提供整段录音的播放、暂停、停止、可拖动进度和当前/总时长。切换原声与增强版保留位置；支持方向键每次移动 5 秒、Home / End 定位。</li>
+<li>字幕页按保存的录音关联和音频时间点，显示当前播放位置之前最近一张已关联的 PPT；有裁剪结果时显示裁剪版。首张关联照片之前明确显示暂无对应页，不根据照片拍摄日期或其它录音猜测。双击字幕从该句附近播放完整录音，可以继续拖动定位。</li>
+<li>拖动字幕列表与下方图片区之间的横分隔条，可以调整文字列表高度；拖动图片区与校对区之间的竖分隔条，可以调整各自宽度。转写、查询和订单详情合并在版本右侧“转写任务”菜单，留出阅读空间。</li>
+<li>继续使用已有的工作项目与 Windows 凭据管理器配置，不需要重新录入密钥或重复生成已有字幕。</li>
+</ul>
+<h2 id="section-2">开始使用</h2>
+<ol>
+<li>在安卓 APP 结束录音，按单场报告导出 ZIP，并传到电脑。</li>
+<li>点击“导入会议 ZIP”。默认工作目录为程序目录下的 <code>meeting-records</code>，可在左侧更改，或通过 <code>HUIJI_WORKSPACE</code> 环境变量指定。导入会创建独立工作副本，不修改输入 ZIP。如果已在电脑端调整过四角或校对过字幕，优先点“打开工作项目”，继续使用原来的工作副本。</li>
+<li>在“PPT 页面”点击“自动裁剪本报告”。识别可靠的页面另存校正副本；不确定的页面保留原图。逐页对照原照，必要时点“所选页 · 调整四角”，拖动四角、预览后保存。可随时恢复原图。</li>
+<li>在“音频增强”选择录音，生成增强副本，并对比原声。增强在本机完成，采样帧数和时长不变，PPT 与音频时间对应保留。</li>
+<li>点击“讯飞配置”，在本机输入 AppID、APIKey、APISecret；已配置时无需重填。点击音频页“生成这段录音的字幕”，或字幕页“转写任务 → 生成新字幕…”，选择原声或增强版、确认上传。识别结束后在“字幕与校对”回听、改字和调整句子时间，点“保存校对”；底部 SRT / VTT / TXT 按钮可分别导出字幕。</li>
+<li>点击“导出当前报告 ZIP”。新 ZIP 包含该场报告的原图、裁剪图、原录音、增强版、已完成字幕、视频、笔记和离线阅读页。解压打开 <code>index.html</code> 阅读，也可导回会记 APP 0.4.0 或更新的网页版。</li>
+</ol>
+<h2 id="section-3">用手动四角改善整场裁剪</h2>
+<ol>
+<li>打开保留了手动调整结果的工作项目，在“PPT 页面”选择一张屏幕边缘清楚的原照。</li>
+<li>点“所选页 · 调整四角”，检查左上、右上、右下、左下四角，点“预览 / 调整四角”，确认标题、正文和页脚完整，再点“保存裁剪副本”。即使自动识别的四角已经准确，确认保存也会把这一页作为会场参考。</li>
+<li>保持列表上方的会场参考选项勾选，点“自动裁剪本报告”。工具在本机利用已确认四角和固定会场背景，重新匹配其它页面；你已手动确认的页不会被批量覆盖。</li>
+<li>逐页对比原照与当前阅读效果。视角变化很大或匹配不可靠的页面，可再手动确认一页，增加参考后重跑。参考只用于当前报告；幕布边缘被遮挡、照片模糊或背景特征不足时仍需人工确认。</li>
+</ol>
+<p>“恢复原图”会取消所选页当前裁剪，同时取消它作为会场参考的资格；原照片始终保留。自动处理不会把自动裁剪结果继续当成手动参考。</p>
+<h2 id="section-4">回放、看图与字幕校对</h2>
+<ul>
+<li>“音频增强”和“字幕与校对”均可拖动进度条定位，点“播放 / 暂停”继续或暂停，点“停止”回到开头。键盘操作时先让进度条获得焦点，再用左右方向键移动 5 秒，或 Home / End 到开头、结尾。</li>
+<li>点击一句字幕可预览它对应时段的 PPT；双击或点“回听这一句”会从该句开始前约 0.3 秒播放。录音继续播放时，图片随播放位置切换，录音暂停时仍可拖动查看。</li>
+<li>右侧校对框用于修改所选句子。下方“开始 / 结束（秒）”可修改起止时间，点“保存校对”写入工作项目。播放进度和图片更新不会覆盖正在编辑的文字；切换句子或字幕版本时会先保存有效修改，时间填写无效时会提示并保留草稿。</li>
+<li>拖动文字列表下方的横分隔条调整列表高度；拖动图片与校对框之间的竖分隔条调整宽度。窗口较小时可最大化，获得更大的阅读区域。</li>
+<li>版本框右侧“转写任务”菜单保留生成新字幕、查询待处理订单、自动查询开关、订单与错误详情、讯飞控制台入口。导出 ZIP 只包含已完成字幕。</li>
+</ul>
+<h2 id="section-5">讯飞开通与凭据</h2>
+<p>开通服务：<a href="https://console.xfyun.cn/services/new_lfasr" rel="noreferrer">录音文件转写大模型控制台</a>。从同一应用取得三项凭据，额度和费用以控制台为准。不要误用标准版转写或短句听写的配置。</p>
+<p>凭据只保存在当前 Windows 用户的凭据管理器，通用凭据名称为 <code>HuijiDesktop/XfyunFileTranscription/v1</code>。本工具不把密钥写入配置文件、日志、源码或会议 ZIP。设置窗口留空表示保留已存值；更换 AppID 时同时更换两项密钥。可在设置中删除本工具的凭据。凭据管理器保护静态存储，不防范具有同一用户权限的恶意程序。</p>
+<p>只有确认生成字幕时才上传选择的那一段音频至讯飞。照片、视频及整份 ZIP 不会随之上传。原声为默认识别来源，可比较增强版效果再选择。当前支持 APP 保存的 8/16 kHz、16 bit、单声道完整 PCM WAV；增强仅支持 APP 当前的 16 kHz WAV。讯飞单文件限制 5 小时、500 MB，长会请按报告分段录制。</p>
+<h2 id="section-6">保存、恢复与重复上传</h2>
+<ul>
+<li>工作项目 <code>project.json</code>、原始媒体和派生文件保存在工作目录。“打开工作项目”选择含 <code>project.json</code> 的文件夹即可继续；无需重复导入 ZIP。</li>
+<li>订单号和查询随机串只存在本机工作项目中，不进入导出 ZIP。重新打开项目可以继续查询已受理的订单，不会自动重新上传。自动查询最多 100 次后暂停，仍可手动继续，查询间隔至少 15 秒。</li>
+<li>上传中断但没有订单号时，先到讯飞控制台核实，避免重复计费。取消本地上传不等于取消云端订单。真实识别需要本人账号、可用额度和网络，本工具未内置密钥。</li>
+<li>单报告 ZIP 可恢复资料，但不包括尚未完成的云端任务；要跨电脑继续查同一订单，应保留完整工作项目并在新电脑重新填写凭据。</li>
+<li>输出 ZIP 必须使用新文件名，避免覆盖输入或已有备份。原始媒体导出时会校验导入哈希。</li>
+</ul>
+<h2 id="section-7">效果与验证范围</h2>
+<p>增强适合低频和稳定底噪，不能恢复没有录下的声音，无法完全消除会场混响和多人叠说。PPT 自动检测是几何候选，暗色页面、遮挡或图表边框可能识别不可靠，需要人工检查；不生成或补造缺失内容。</p>
+<p>已使用合成资料验证 1150×790、1250×850 窗口在 150% 显示缩放下的界面布局、字幕与图片时间轴、校对草稿保留，以及会议 ZIP 的网页往返。没有使用本人真实讯飞凭据进行云识别，识别准确率仍需先用短录音验收。随包 <code>示例报告.zip</code> 仅含合成照片和测试音，不是真实会议或识别结果。当前安装包的检查结果以随包 <code>validation.json</code> 为准。</p>
+<h2 id="section-8">从源码运行与构建</h2>
+<p>Python 3.11 x64，运行 <code>python main.py</code>。运行依赖仅 Pillow、NumPy、opencv-python-headless；构建另需 PyInstaller。版本锁定见 <code>requirements-build.txt</code>，Windows 下执行 <code>build.ps1</code>。构建缓存、临时文件和产物默认保存在当前项目目录；已有环境变量配置优先。</p>
+<p>测试：<code>python -m unittest discover -s tests -p &quot;test_*.py&quot;</code>。0.2.0 GUI 合成测试：<code>python tests/gui_smoke_v020.py</code>，凭据与云接口均隔离。打包自检：<code>HuijiDesktop.exe --self-test .\build-tmp\selftest</code>，结果写到指定目录，不访问讯飞或真实凭据。</p>
+</article></main>
+<footer>本说明可离线阅读；打开讯飞控制台等外部链接时需要联网。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>
